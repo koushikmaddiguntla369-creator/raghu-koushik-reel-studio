@@ -144,6 +144,23 @@ function copyPrompt() {
     .then(() => alert("Prompt copied!"))
     .catch(() => alert("Please select and copy the prompt."));
 }
+function generateScenes() {
+  const topic = document.getElementById("topic").value;
+  const output = document.getElementById("output");
+
+  output.textContent =
+    "PROJECT: RAGHU KOUSHIK UNIVERSE\n" +
+    "TOPIC: " + topic + "\n\n" +
+    "Create a professional educational 3D video.\n" +
+    "Divide the topic into scenes.\n" +
+    "For every scene provide:\n" +
+    "1. 3D Visual Prompt\n" +
+    "2. Telugu Voiceover\n" +
+    "3. Matching Telugu Subtitle\n" +
+    "4. Camera Movement\n" +
+    "5. Scene Duration\n\n" +
+    "Maintain visual consistency and 9:16 format.";
+}
 </script>
 </body>
 </html>
