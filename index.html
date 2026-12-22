@@ -1,0 +1,130 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Raghu Koushik Reel Studio</title>
+<style>
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  padding: 20px;
+  background: #101522;
+  color: white;
+  font-family: Arial, sans-serif;
+}
+.container {
+  max-width: 600px;
+  margin: auto;
+}
+h1 { color: #49d9ff; }
+p { color: #b9c4d5; }
+.card {
+  background: #1c2638;
+  padding: 20px;
+  border-radius: 15px;
+  margin-top: 20px;
+}
+input, select, button {
+  width: 100%;
+  padding: 14px;
+  margin-top: 12px;
+  border: 0;
+  border-radius: 9px;
+  font-size: 16px;
+}
+button {
+  background: #09b9d5;
+  color: #071522;
+  font-weight: bold;
+}
+#output {
+  white-space: pre-wrap;
+  line-height: 1.6;
+  color: #dce8f5;
+}
+</style>
+</head>
+<body>
+<div class="container">
+  <h1>🎬 RAGHU KOUSHIK</h1>
+  <p>UNIVERSE | 3D REEL STUDIO</p>
+
+  <div class="card">
+    <h2>Create Your Reel</h2>
+    <label>Enter Your Video Topic</label>
+    <input id="topic" placeholder="Example: How is a car manufactured?">
+
+    <label>Video Language</label>
+    <select id="language">
+      <option>Simple Telugu</option>
+      <option>English</option>
+    </select>
+
+    <label>Video Format</label>
+    <select id="format">
+      <option>9:16 Instagram Reel</option>
+      <option>16:9 YouTube Video</option>
+    </select>
+
+    <button onclick="generate()">Create Video Prompt</button>
+  </div>
+
+  <div class="card">
+    <h2>Your Master Prompt</h2>
+    <div id="output">Your prompt will appear here.</div>
+    <button onclick="copyPrompt()">Copy Prompt</button>
+  </div>
+</div>
+
+<script>
+function generate() {
+  const topic = document.getElementById("topic").value.trim();
+  const language = document.getElementById("language").value;
+  const format = document.getElementById("format").value;
+
+  if (!topic) {
+    alert("Please enter your video topic!");
+    return;
+  }
+
+  const prompt = `
+PROJECT: RAGHU KOUSHIK UNIVERSE
+
+TOPIC: ${topic}
+
+FORMAT: ${format}
+LANGUAGE: ${language}
+
+Create a professional educational video.
+
+Requirements:
+1. Create an interesting opening hook.
+2. Write a simple and natural narration.
+3. Divide the topic into clear scenes.
+4. Create realistic 3D animated visuals.
+5. Use cinematic camera movements.
+6. Maintain visual consistency.
+7. Add matching subtitles.
+8. Use professional lighting.
+9. Explain everything accurately.
+10. Create a strong ending.
+
+Output:
+Scene-by-scene video production plan.
+Narration, visuals and subtitles must match.
+`;
+
+  document.getElementById("output").textContent = prompt;
+}
+
+function copyPrompt() {
+  const text = document.getElementById("output").textContent;
+  navigator.clipboard.writeText(text)
+    .then(() => alert("Prompt copied!"))
+    .catch(() => alert("Please select and copy the prompt."));
+}
+</script>
+</body>
+</html>
