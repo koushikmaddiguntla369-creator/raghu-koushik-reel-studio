@@ -1,166 +1,78 @@
-
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#090d18">
 <title>Raghu Koushik Reel Studio</title>
 <style>
-* { box-sizing: border-box; }
-body {
-  margin: 0;
-  padding: 20px;
-  background: #101522;
-  color: white;
-  font-family: Arial, sans-serif;
-}
-.container {
-  max-width: 600px;
-  margin: auto;
-}
-h1 { color: #49d9ff; }
-p { color: #b9c4d5; }
-.card {
-  background: #1c2638;
-  padding: 20px;
-  border-radius: 15px;
-  margin-top: 20px;
-}
-input, select, button {
-  width: 100%;
-  padding: 14px;
-  margin-top: 12px;
-  border: 0;
-  border-radius: 9px;
-  font-size: 16px;
-}
-button {
-  background: #09b9d5;
-  color: #071522;
-  font-weight: bold;
-}
-#output {
-  white-space: pre-wrap;
-  line-height: 1.6;
-  color: #dce8f5;
-}
+:root{color-scheme:dark;--bg:#090d18;--panel:#111a2b;--line:#26334b;--muted:#9ba9c2;--text:#f4f7ff;--accent:#8b7cff;--accent2:#37d6bd}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 15% 0%,#1b2450 0,transparent 42%),var(--bg);color:var(--text);font:15px/1.55 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+main{max-width:980px;margin:auto;padding:28px 16px 60px}.brand{display:flex;align-items:center;gap:12px;margin-bottom:24px}.logo{width:46px;height:46px;border-radius:14px;background:linear-gradient(135deg,var(--accent),var(--accent2));display:grid;place-items:center;font-size:23px;font-weight:800;color:#07111b}.eyebrow{color:var(--accent2);font-size:11px;letter-spacing:.16em;font-weight:800}.brand h1{font-size:22px;margin:0}.sub{color:var(--muted);font-size:13px}.card{background:linear-gradient(180deg,#141e31,#101827);border:1px solid var(--line);border-radius:18px;padding:20px;margin:14px 0;box-shadow:0 14px 45px #0003}.card h2{font-size:17px;margin:0 0 14px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}@media(max-width:650px){.grid{grid-template-columns:1fr}main{padding:20px 13px 40px}}
+label{display:block;font-weight:650;font-size:13px;margin:12px 0 6px}input,select,textarea{width:100%;border:1px solid #34435e;border-radius:11px;background:#0b1220;color:var(--text);padding:12px;font:inherit;outline:none}textarea{min-height:150px;resize:vertical}input:focus,select:focus,textarea:focus{border-color:var(--accent)}
+button{border:0;border-radius:11px;padding:12px 16px;font-weight:750;font-size:14px;cursor:pointer;color:#08101c;background:linear-gradient(100deg,#9a8cff,#50e0cb)}button.secondary{background:#202c42;color:var(--text);border:1px solid #34435e}button:disabled{opacity:.5;cursor:not-allowed}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}.hint{color:var(--muted);font-size:12px}.output{white-space:pre-wrap;overflow-wrap:anywhere;background:#090f1b;border:1px solid var(--line);border-radius:12px;padding:14px;min-height:110px;color:#e5ebfa}.pill{display:inline-block;border:1px solid #35506b;border-radius:99px;padding:4px 9px;color:#b7c7e4;font-size:11px;margin-right:5px}.status{padding:10px 12px;border-radius:10px;background:#18263a;color:#c6d7f2;font-size:13px;margin-top:12px}.status.warn{background:#332719;color:#ffd89a}.footer{color:var(--muted);font-size:12px;text-align:center;margin-top:24px}
 </style>
 </head>
 <body>
-<div class="container">
-  <h1>🎬 RAGHU KOUSHIK</h1>
-  <p>UNIVERSE | 3D REEL STUDIO</p>
+<main>
+  <header class="brand">
+    <div class="logo">RK</div>
+    <div><div class="eyebrow">RAGHU KOUSHIK UNIVERSE</div><h1>Reel Studio</h1><div class="sub">Educational video planning workspace</div></div>
+  </header>
 
-  <div class="card">
-    <h2>Create Your Reel</h2>
-    <label>Enter Your Video Topic</label>
-    <input id="topic" placeholder="Example: How is a car manufactured?">
+  <section class="card">
+    <span class="pill">9:16 Vertical</span><span class="pill">Telugu-first</span><span class="pill">Free-first setup</span>
+    <h2 style="margin-top:14px">Create your video brief</h2>
+    <label for="topic">Video topic</label>
+    <input id="topic" value="How a car is manufactured" placeholder="Enter your topic">
+    <div class="grid">
+      <div><label for="language">Narration language</label><select id="language"><option>Telugu</option><option>English</option><option>Telugu + English</option></select></div>
+      <div><label for="format">Video format</label><select id="format"><option>9:16 Instagram Reel</option><option>16:9 YouTube</option><option>1:1 Square</option></select></div>
+    </div>
+    <label for="style">Visual style</label>
+    <select id="style"><option>Professional realistic 3D animation</option><option>Photorealistic cinematic AI video</option><option>Mixed 3D animation and real footage</option></select>
+    <label for="script">Narration script (edit if needed)</label>
+    <textarea id="script">మనం రోజూ రోడ్డుపై ఎన్నో కార్లను చూస్తుంటాం కదా!
+మరి అసలు ఈ కారు ఎలా తయారవుతుందో తెలుసా?
+మొదట పెద్ద స్టీల్ షీట్లను యంత్రాలతో కారు భాగాలుగా తయారు చేస్తారు.
+తర్వాత ఆ భాగాలను కలిపి కారు బాడీని తయారు చేస్తారు.
+ఆ తర్వాత కారుకు రంగు వేస్తారు.
+తర్వాత ఇంజిన్, గేర్‌బాక్స్, బ్యాటరీలను అమర్చుతారు.
+చివరగా టైర్లు, సీట్లు, స్టీరింగ్, లైట్లు అమర్చుతారు.
+అన్ని పరీక్షలు పూర్తయ్యాక కారు రోడ్డుపై వెళ్లడానికి సిద్ధమవుతుంది!</textarea>
+    <div class="actions">
+      <button id="makeBrief">Create video brief</button>
+      <button class="secondary" id="copyBrief">Copy brief</button>
+    </div>
+    <div class="status warn">Important: This starter creates a production-ready prompt/brief. Actual AI video rendering requires a video-generation API and a secure backend. No API key is included in this public page.</div>
+  </section>
 
-    <label>Video Language</label>
-    <select id="language">
-      <option>Simple Telugu</option>
-      <option>English</option>
-    </select>
-
-    <label>Video Format</label>
-    <select id="format">
-      <option>9:16 Instagram Reel</option>
-      <option>16:9 YouTube Video</option>
-    </select>
-  </div>
-    <button onclick="generate()">Create Video Prompt</button>
-  </div>
-<button onclick="generateScenes()">Generate Scenes</button>
-  <div class="card">
-    <h2>Your Master Prompt</h2>
-    <div id="output">Your prompt will appear here.</div>
-    <button onclick="copyPrompt()">Copy Prompt</button>
-  </div>
-</div>
-
+  <section class="card">
+    <h2>Generated video brief</h2>
+    <div id="result" class="output">Your video brief will appear here.</div>
+    <div class="actions"><button class="secondary" id="downloadTxt">Download brief (.txt)</button><button class="secondary" id="makeSrt">Create subtitle file (.srt)</button></div>
+    <p class="hint">The subtitle file is a simple draft with estimated timings. Review timing against the final voiceover before publishing.</p>
+    <div id="status" class="status" aria-live="polite">Ready.</div>
+  </section>
+  <div class="footer">Raghu Koushik Reel Studio · Built for educational content creation</div>
+</main>
 <script>
-function generate() {
-  const topic = document.getElementById("topic").value.trim();
-  const language = document.getElementById("language").value;
-  const format = document.getElementById("format").value;
-
-  if (!topic) {
-    alert("Please enter your video topic!");
-    return;
-  }
-
-  const prompt = `
-PROJECT: RAGHU KOUSHIK UNIVERSE
-
-TOPIC: ${topic}
-
-FORMAT: ${format}
-LANGUAGE: ${language}
-
-Create a HIGH-END PROFESSIONAL EDUCATIONAL 3D ANIMATED VIDEO.
-
-VISUAL STYLE:
-- Professional Educational 3D.
-- Photorealistic environments.
-- Realistic materials and textures.
-- Accurate technical details.
-- Cinematic lighting.
-- Smooth camera movements.
-
-VIDEO REQUIREMENTS:
-1. Strong opening question.
-2. Scene-by-scene 3D animation.
-3. Telugu voiceover.
-4. Telugu subtitles matching narration.
-5. Detailed camera movements.
-6. Consistent objects and characters.
-7. Clear educational explanations.
-8. Vertical 9:16 format.
-9. Professional ending.
-
-Requirements:
-1. Create an interesting opening hook.
-2. Write a simple and natural narration.
-3. Divide the topic into clear scenes.
-4. Create realistic 3D animated visuals.
-5. Use cinematic camera movements.
-6. Maintain visual consistency.
-7. Add matching subtitles.
-8. Use professional lighting.
-9. Explain everything accurately.
-10. Create a strong ending.
-
-Output:
-Scene-by-scene video production plan.
-Narration, visuals and subtitles must match.
-`;
-
-  document.getElementById("output").textContent = prompt;
+let currentBrief = "";
+function buildBrief(){
+ const topic=document.getElementById('topic').value.trim()||'Educational topic';
+ const lang=document.getElementById('language').value;
+ const format=document.getElementById('format').value;
+ const style=document.getElementById('style').value;
+ const script=document.getElementById('script').value.trim();
+ currentBrief = `PROJECT: RAGHU KOUSHIK UNIVERSE\nTOPIC: ${topic}\nFORMAT: ${format}\nLANGUAGE: ${lang}\nVISUAL STYLE: ${style}\n\nVIDEO DIRECTION:\nCreate a polished educational video that explains the topic clearly for a general audience. Use accurate, logically ordered visuals. Keep the same subject design, colors, and visual identity consistent throughout. Use smooth cinematic camera movement, realistic lighting, clean compositions, and no random stock footage. Avoid unreadable generated text inside visuals; add titles and subtitles during editing.\n\nVOICEOVER SCRIPT:\n${script}\n\nEDITING REQUIREMENTS:\n- Match each visual to the exact narration line.\n- Add accurate ${lang} subtitles.\n- Use clear voiceover; keep background music quiet.\n- Use vertical safe margins for Instagram UI.\n- Export MP4 at the highest available quality.\n\nNOTE:\nThis is a video-generation brief, not a rendered video file. Connect a video API through a secure backend to generate actual clips.`;
+ document.getElementById('result').textContent=currentBrief;
+ document.getElementById('status').textContent='Video brief created. Copy it or download it.';
 }
-
-function copyPrompt() {
-  const text = document.getElementById("output").textContent;
-  navigator.clipboard.writeText(text)
-    .then(() => alert("Prompt copied!"))
-    .catch(() => alert("Please select and copy the prompt."));
-}
-function generateScenes() {
-  const topic = document.getElementById("topic").value;
-  const output = document.getElementById("output");
-
-  output.textContent =
-    "PROJECT: RAGHU KOUSHIK UNIVERSE\n" +
-    "TOPIC: " + topic + "\n\n" +
-    "Create a professional educational 3D video.\n" +
-    "Divide the topic into scenes.\n" +
-    "For every scene provide:\n" +
-    "1. 3D Visual Prompt\n" +
-    "2. Telugu Voiceover\n" +
-    "3. Matching Telugu Subtitle\n" +
-    "4. Camera Movement\n" +
-    "5. Scene Duration\n\n" +
-    "Maintain visual consistency and 9:16 format.";
-}
+document.getElementById('makeBrief').addEventListener('click',buildBrief);
+document.getElementById('copyBrief').addEventListener('click',async()=>{if(!currentBrief)buildBrief();try{await navigator.clipboard.writeText(currentBrief);document.getElementById('status').textContent='Brief copied.';}catch(e){document.getElementById('status').textContent='Copy not available in this browser. Use Download brief.';}});
+document.getElementById('downloadTxt').addEventListener('click',()=>{if(!currentBrief)buildBrief();const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([currentBrief],{type:'text/plain;charset=utf-8'}));a.download='raghu-koushik-video-brief.txt';a.click();URL.revokeObjectURL(a.href);});
+document.getElementById('makeSrt').addEventListener('click',()=>{const lines=document.getElementById('script').value.split(/\n+/).map(x=>x.trim()).filter(Boolean);let t=0;const srt=lines.map((line,i)=>{const dur=Math.max(3,Math.ceil(line.length/13));const start=t;t+=dur;const stamp=n=>{const h=String(Math.floor(n/3600)).padStart(2,'0'),m=String(Math.floor(n%3600/60)).padStart(2,'0'),s=String(n%60).padStart(2,'0');return `${h}:${m}:${s},000`;};return `${i+1}\n${stamp(start)} --> ${stamp(t)}\n${line}\n`;}).join('\n');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([srt],{type:'text/plain;charset=utf-8'}));a.download='telugu-subtitles-draft.srt';a.click();URL.revokeObjectURL(a.href);document.getElementById('status').textContent='Subtitle draft downloaded. Adjust timing after recording the voiceover.';});
+buildBrief();
 </script>
 </body>
 </html>
